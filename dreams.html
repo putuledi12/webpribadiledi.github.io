@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dreams</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  background:#020617;
+  color:white;
+  overflow-x:hidden;
+}
+
+#space{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-3;
+}
+
+.nebula, .nebula2{
+  position:fixed;
+  width:600px;
+  height:600px;
+  filter:blur(120px);
+  z-index:-2;
+}
+
+.nebula{
+  background:radial-gradient(circle,#6366f1,transparent 70%);
+  opacity:.5;
+  top:-200px;
+  left:-200px;
+  animation:nebulaMove 20s infinite alternate;
+}
+
+.nebula2{
+  background:radial-gradient(circle,#38bdf8,transparent 70%);
+  opacity:.4;
+  bottom:-200px;
+  right:-200px;
+  animation:nebulaMove 25s infinite alternate;
+}
+
+@keyframes nebulaMove{
+  0%{transform:translate(0,0)}
+  100%{transform:translate(120px,-80px)}
+}
+
+.galaxy{
+  position:fixed;
+  width:500px;
+  height:500px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,0.2),transparent);
+  top:40%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  animation:galaxySpin 60s linear infinite;
+  pointer-events:none;
+  z-index:-1;
+}
+
+@keyframes galaxySpin{
+  0%{transform:translate(-50%,-50%) rotate(0)}
+  100%{transform:translate(-50%,-50%) rotate(360deg)}
+}
+
+.planet{
+  position:fixed;
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#60a5fa,#1e3a8a);
+  top:15%;
+  right:8%;
+  box-shadow:0 0 40px #38bdf8;
+  animation:planetFloat 6s infinite, planetRotate 20s linear infinite;
+}
+
+.planet::after{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:40px;
+  border:3px solid rgba(255,255,255,0.6);
+  border-radius:50%;
+  top:40px;
+  left:-30px;
+  transform:rotate(20deg);
+}
+
+@keyframes planetFloat{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+  100%{transform:translateY(0)}
+}
+
+@keyframes planetRotate{
+  0%{transform:rotate(0deg)}
+  100%{transform:rotate(360deg)}
+}
+
+nav{
+  text-align:center;
+  padding:20px;
+  background:rgba(0,0,0,.4);
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+
+nav a{
+  color:white;
+  margin:20px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#38bdf8;
+}
+
+nav a.active{
+  color:#facc15;
+  text-decoration:underline;
+}
+
+.title{
+  text-align:center;
+  font-size:55px;
+  margin-top:60px;
+  text-shadow:0 0 20px #38bdf8;
+}
+
+.intro{
+  text-align:center;
+  max-width:700px;
+  margin:20px auto 60px auto;
+  opacity:.85;
+}
+
+.gallery{
+  width:85%;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(2,220px);
+  gap:25px;
+  margin-bottom:80px;
+}
+
+.gallery img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:14px;
+  opacity:0;
+  transform:translateY(40px);
+  transition:.6s;
+}
+
+.gallery img.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.gallery img:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 25px #38bdf8;
+}
+
+.dream-section{
+  width:80%;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  padding-bottom:80px;
+}
+
+.dream-card{
+  background:rgba(255,255,255,0.05);
+  border-radius:16px;
+  padding:25px;
+  opacity:0;
+  transform:translateY(40px);
+  transition:.6s;
+}
+
+.dream-card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.dream-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 25px #38bdf8, 0 0 50px #38bdf8 inset;
+}
+
+.dream-card h3{
+  margin-bottom:10px;
+  color:#38bdf8;
+}
+
+.meteor{
+  position:fixed;
+  width:2px;
+  height:80px;
+  background:linear-gradient(white,transparent);
+  top:-100px;
+  transform:rotate(45deg);
+  pointer-events:none;
+  animation:meteorFall linear;
+}
+
+@keyframes meteorFall{
+  0%{transform:translate(0,0) rotate(45deg);opacity:1}
+  100%{transform:translate(-600px,600px) rotate(45deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="space"></canvas>
+
+<div class="nebula"></div>
+<div class="nebula2"></div>
+<div class="galaxy"></div>
+<div class="planet"></div>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="dreams.html" class="active">Dreams</a>
+  <a href="country.html">Country</a>
+  <a href="song.html">Song</a>
+  <a href="moments.html">Moments</a>
+</nav>
+
+<h1 class="title">My Dreams</h1>
+
+<p class="intro">
+Dreams inspire me to keep learning and become more than who I am today.
+</p>
+
+<div class="gallery">
+  <img src="pengusaha.jpg">
+  <img src="pantai.jpg">
+  <img src="jogja.jpg">
+  <img src="pura.jpg">
+  <img src="tinggi.jpg">
+  <img src="juara.jpg">
+</div>
+
+<div class="dream-section">
+<div class="dream-card">
+<h3>Success</h3>
+<p>Saya berharap suatu hari bisa menjadi orang sukses seperti pengusaha di foto ini.</p>
+</div>
+<div class="dream-card">
+<h3>Bali Beach</h3>
+<p>Saya sangat ingin suatu hari mengunjungi pantai-pantai dibali dan menikmati pemandangan lautnya.</p>
+</div>
+<div class="dream-card">
+<h3>Yogyakarta</h3>
+<p>Kota ini menyimpan banyak kenangan dalam hidup saya, dan saya berharap bisa kembali ke Yogyakarta lagi.</p>
+</div>
+<div class="dream-card">
+<h3>Temple</h3>
+<p>Saya sangat ingin mengunjungi pura yang indah ini suatu hari nanti.</p>
+</div>
+<div class="dream-card">
+<h3>Grow Taller</h3>
+<p>Saya sangat berharap bahwa saya dapat memiliki tubuh lebih tinggi dari sekarang.</p>
+</div>
+<div class="dream-card">
+<h3>Future Winner</h3>
+<p>Saya berharap di masa depan bisa berdiri dengan bangga sebagai pemenang lomba.</p>
+</div>
+</div>
+
+<script>
+const canvas=document.getElementById("space");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let stars=[];
+for(let i=0;i<500;i++){
+  stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,size:Math.random()*2,speed:Math.random()*0.4,opacity:Math.random()});
+}
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(star=>{
+    star.y+=star.speed;
+    if(star.y>canvas.height){star.y=0;star.x=Math.random()*canvas.width;}
+    star.opacity+=(Math.random()-0.5)*0.05;
+    if(star.opacity<0.2) star.opacity=0.2;
+    if(star.opacity>1) star.opacity=1;
+    ctx.fillStyle="rgba(255,255,255,"+star.opacity+")";
+    ctx.beginPath();
+    ctx.arc(star.x,star.y,star.size,0,Math.PI*2);
+    ctx.fill();
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+function meteor(){
+  let m=document.createElement("div");
+  m.className="meteor";
+  m.style.left=Math.random()*window.innerWidth+"px";
+  m.style.animationDuration=(Math.random()*2+2)+"s";
+  document.body.appendChild(m);
+  setTimeout(()=>{m.remove()},3000);
+}
+setInterval(meteor,4000);
+
+function meteorShower(){
+  for(let i=0;i<5;i++){
+    let m=document.createElement("div");
+    m.className="meteor";
+    m.style.left=Math.random()*window.innerWidth+"px";
+    m.style.animationDuration="1.5s";
+    document.body.appendChild(m);
+    setTimeout(()=>{m.remove()},2000);
+  }
+}
+setInterval(meteorShower,8000);
+
+function particle(){
+  let p=document.createElement("div");
+  p.style.position="fixed";
+  p.style.width="4px";
+  p.style.height="4px";
+  p.style.background="white";
+  p.style.borderRadius="50%";
+  p.style.left=Math.random()*window.innerWidth+"px";
+  p.style.top=window.innerHeight+"px";
+  document.body.appendChild(p);
+  let rise=setInterval(()=>{
+    p.style.top=(p.offsetTop-1)+"px";
+    if(p.offsetTop<0){p.remove();clearInterval(rise);}
+  },20);
+}
+setInterval(particle,400);
+
+function sparkle(){
+  let s=document.createElement("div");
+  s.style.position="fixed";
+  s.style.width="8px";
+  s.style.height="8px";
+  s.style.background="white";
+  s.style.borderRadius="50%";
+  s.style.left=Math.random()*window.innerWidth+"px";
+  s.style.top=Math.random()*window.innerHeight+"px";
+  s.style.boxShadow="0 0 15px white";
+  document.body.appendChild(s);
+  setTimeout(()=>{s.remove()},1000);
+}
+setInterval(sparkle,700);
+document.addEventListener("mousemove",e=>{
+  let wave=document.createElement("div");
+  wave.style.position="fixed";
+  wave.style.width="20px";
+  wave.style.height="20px";
+  wave.style.border="2px solid rgba(255,255,255,0.5)";
+  wave.style.borderRadius="50%";
+  wave.style.left=e.clientX+"px";
+  wave.style.top=e.clientY+"px";
+  wave.style.pointerEvents="none";
+  document.body.appendChild(wave);
+  wave.animate([{transform:"scale(1)",opacity:1},{transform:"scale(4)",opacity:0}],{duration:600});
+  setTimeout(()=>{wave.remove()},600);
+});
+
+document.querySelectorAll(".gallery img").forEach((img,i)=>{setTimeout(()=>{img.classList.add("show")},i*300);});
+
+document.querySelectorAll(".dream-card").forEach((card,i)=>{setTimeout(()=>{card.classList.add("show")},i*400);});
+</script>
+
+</body>
+</html>

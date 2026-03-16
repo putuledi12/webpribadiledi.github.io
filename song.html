@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Favorite Song</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;font-family:'Arial',sans-serif;}
+body {
+    background: url('gugur.jpg') no-repeat center center/cover;
+    color:#fff;
+    overflow-x:hidden;
+    position: relative;
+    cursor: crosshair;
+}
+
+.cursor-particle {
+    position:absolute;
+    width:6px; height:6px;
+    border-radius:50%;
+    pointer-events:none;
+    background: rgba(255,255,255,0.8);
+    mix-blend-mode: lighten;
+    animation: fadeOut 0.8s forwards;
+    z-index:-1;
+}
+@keyframes fadeOut {0%{opacity:1;}100%{opacity:0; transform: scale(0.5);}}
+
+.fall-flower {
+    position:absolute;
+    background-size:contain;
+    background-repeat:no-repeat;
+    z-index:-1;
+    pointer-events:none;
+    animation: flowerFall linear infinite, flowerRotate linear infinite;
+}
+@keyframes flowerFall {0% {transform: translateY(-60px);}100% {transform: translateY(110vh);}}
+@keyframes flowerRotate {0% {transform: rotate(0deg);}100% {transform: rotate(360deg);}}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    padding: 15px 0;
+    z-index: 9999; 
+    backdrop-filter: blur(5px);
+}
+nav a {
+    color: #fff;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+    transition:0.3s;
+}
+nav a:hover {color: #ffde59; text-shadow:0 0 10px #ff6f61;}
+
+header {
+    height:80vh;
+    display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:10px; 
+    position: relative; 
+    z-index:1; 
+}
+header h1 {
+    font-family:'Brush Script MT', cursive;
+    font-size:4em; 
+    color:#ff9a76;
+    text-shadow: 2px 2px 10px #000000;
+    animation: floatText 4s ease-in-out infinite alternate;
+}
+header p {
+    font-family:'Brush Script MT', cursive;
+    font-size:1.5em; 
+    color:#fff5b1;
+    text-shadow:1px 1px 6px #000000;
+    animation: floatText 5s ease-in-out infinite alternate;
+}
+@keyframes floatText {0% {transform: translateY(0);}50% {transform: translateY(-8px);}100% {transform: translateY(0);}}
+
+.main-section {display:flex; flex-direction:column; gap:40px; padding:30px 20px; position: relative; z-index:1;}
+.artist-row {display:flex; align-items:center; gap:30px;}
+
+.artist-card {
+    display:flex; flex-direction:column; align-items:center; background: rgba(0,0,0,0.5); border-radius:30px; padding:15px; width:150px;
+    box-shadow:0 0 10px #ff6f61; transition: transform 0.4s, box-shadow 0.4s;
+}
+.artist-card:hover {transform: translateY(-5px) scale(1.05); box-shadow:0 0 25px #ff6f61,0 0 40px #ff6f61;}
+.artist-card img {width:100px; height:100px; object-fit:cover; border-radius:50%; border:4px solid #ff6f61; margin-bottom:10px; animation: float1 4s ease-in-out infinite alternate;}
+.artist-card img:hover {transform: scale(1.1) rotate(2deg);}
+.artist-card h3 {font-size:1em; margin-bottom:5px; text-align:center; color:#ffde59;}
+.artist-card p {font-size:1em; text-align:center; color:#fffacd;}
+@keyframes float1 {0%{transform:translateY(0);}50%{transform:translateY(-10px);}100%{transform:translateY(0);}}
+
+.song-row {display:flex; gap:20px;}
+.song-card {display:flex; flex-direction:column; background: linear-gradient(145deg,#ffe0d1,#ffb4a2); backdrop-filter: blur(10px); border-radius:15px; overflow:hidden; width:220px; height:200px; box-shadow:0 0 15px #ff6f61; transition: transform 0.4s, box-shadow 0.4s, background 0.6s;}
+.song-card img {width:100%; height:150px; object-fit:cover; border-radius:10px; animation: float2 3s ease-in-out infinite alternate;}
+.song-card:hover {transform: translateY(-8px) scale(1.08) rotate(1deg); box-shadow:0 0 25px #ff6f61,0 0 35px #ffa07a; background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee); background-size:400% 400%; animation: rainbowBG 4s ease infinite;}
+.song-card:hover img {transform: scale(1.1); box-shadow:0 0 25px rgba(255,111,97,0.6);}
+.song-card p {padding:5px; font-weight:bold; font-size:0.85em; text-align:center; text-shadow:1px 1px 3px #fff,0 0 5px #ffb6c1;}
+@keyframes float2 {0%{transform:translateY(0);}50%{transform:translateY(-15px);}100%{transform:translateY(0);}}
+
+footer {text-align:center; padding:20px; background:rgba(0,0,0,0.5); margin-top:50px; backdrop-filter: blur(5px); color:#fff;}
+
+@media(max-width:900px){.artist-row {flex-direction:column; align-items:center;} .song-row {justify-content:center;} .song-card {width:45%;}}
+@media(max-width:600px){.song-card {width:80%;}}
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="dreams.html">Dreams</a>
+    <a href="country.html">Country</a>
+    <a href="song.html">Song</a>
+    <a href="moments.html">Moments</a>
+</nav>
+
+<header>
+    <h1>My Favorite Song</h1>
+    <p>Temukan artis dan lagu favorit dari negara kesayanganku!</p>
+</header>
+
+<section class="main-section">
+    <div class="artist-row">
+        <div class="artist-card">
+            <img src="justin.jpg" alt="Justin Bieber">
+            <h3>Justin Bieber</h3>
+        </div>
+        <div class="song-row">
+            <div class="song-card"><img src="favorite girl.jpg" alt=""><p>Favorite girl</p></div>
+            <div class="song-card"><img src="daisies.jpg" alt=""><p>Daisies</p></div>
+            <div class="song-card"><img src="beauty and a beat.jpg" alt=""><p>Beauty and a beat</p></div>
+        </div>
+    </div>
+
+    <div class="artist-row">
+        <div class="artist-card">
+            <img src="Taylor.jpg" alt="Taylor Swift">
+            <h3>Taylor Swift</h3>
+        </div>
+        <div class="song-row">
+            <div class="song-card"><img src="anti-hero.jpg" alt=""><p>Anti-Hero</p></div>
+            <div class="song-card"><img src="babe.jpg" alt=""><p>Babe</p></div>
+            <div class="song-card"><img src="fearless.jpg" alt=""><p>Fearless</p></div>
+        </div>
+    </div>
+
+    <div class="artist-row">
+        <div class="artist-card">
+            <img src="jennie.jpg" alt="Jennie">
+            <h3>Jennie</h3>
+        </div>
+        <div class="song-row">
+            <div class="song-card"><img src="like jennie.jpg" alt=""><p>Like Jennie</p></div>
+            <div class="song-card"><img src="you and me.jpg" alt=""><p>You and Me</p></div>
+            <div class="song-card"><img src="mantra.jpg" alt=""><p>Mantra</p></div>
+        </div>
+    </div>
+</section>
+
+<footer>&copy; 2026 Putu Ledi Dyana</footer>
+
+</body>
+</html>

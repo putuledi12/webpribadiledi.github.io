@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me - Putu Ledi Dyana</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',Arial,sans-serif;}
+body{
+  background: linear-gradient(-45deg,#0f172a,#1e293b,#334155,#0f172a);
+  background-size:400% 400%;
+  animation:bgAnim 15s ease infinite;
+  color:white;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+@keyframes bgAnim{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 10%;background:#020617;position:sticky;top:0;z-index:100;}
+nav h2{color:#38bdf8;}
+nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px;transition:0.3s;}
+nav a:hover{color:#0ea5e9;}
+
+.hero{display:flex;align-items:center;justify-content:center;gap:40px;padding:80px 10%;flex-wrap:wrap;position:relative;overflow:hidden;}
+.hero img{width:220px;height:220px;border-radius:50%;border:5px solid #38bdf8;object-fit:cover;box-shadow:0 0 20px #38bdf8;}
+.hero-text{max-width:550px;}
+.greet{display:block;font-size:28px;color:#38bdf8;font-family:'Orbitron',sans-serif;}
+.name{display:block;font-size:46px;font-weight:700;color:#0ea5e9;font-family:'Orbitron',sans-serif;}
+.status-age{margin-top:10px;font-size:18px;color:#facc15;}
+.intro{max-width:500px;margin-top:10px;font-size:16px;line-height:1.5;}
+
+section{padding:60px 10%;}
+section h2{margin-bottom:25px;color:#38bdf8;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+
+.card, .skill-card, .exp-card{padding:20px;border-radius:10px;transition:0.5s;opacity:0;transform:translateY(30px);}
+.card:hover, .skill-card:hover, .exp-card:hover{transform: translateY(-8px) scale(1.05);box-shadow:0 0 25px rgba(0,255,255,0.7);}
+
+.card{background: linear-gradient(135deg,#1e293b,#334155);}
+.card h3{margin-bottom:10px;}
+.card p{font-size:14px;opacity:0.85;}
+
+.skill-card{background: rgba(30,41,59,0.85);text-align:center;position:relative;overflow:hidden;}
+.skill-bar-container{width:100%;background:#1e293b;height:25px;border-radius:12px;margin-top:20px;overflow:hidden;}
+.skill-bar{height:100%;width:0%;border-radius:12px;text-align:right;padding-right:5px;line-height:25px;font-weight:bold;color:white;transition: width 1s ease-in-out;}
+.skill-desc{font-size:14px;opacity:0.85;margin-top:8px;color:#f1f5f9;}
+
+.exp-card{background: linear-gradient(135deg,#1e293b,#3b4252);position:relative;}
+.exp-card h3{margin-bottom:10px;}
+.exp-card p{font-size:14px;opacity:0.85;}
+.exp-card p.story{font-style:italic;}
+.exp-card::before{
+  content:'';
+  position:absolute;
+  left:-10px;
+  top:0;
+  bottom:0;
+  width:4px;
+  background: #0ea5e9;
+  border-radius:2px;
+  opacity:0.6;
+}
+
+.contact a{display:inline-flex;align-items:center;gap:8px;margin:8px;padding:10px 16px;color:white;text-decoration:none;border-radius:6px;font-weight:bold;transition:0.3s;}
+.contact a:hover{transform:scale(1.1);}
+.contact a i.instagram{color:#E1306C;}
+.contact a i.youtube{color:#FF0000;}
+.contact a i.tiktok{color:#69C9D0;}
+
+footer{text-align:center;padding:20px;background: #020617;margin-top:40px;color:#38bdf8;text-shadow:0 0 5px #38bdf8,0 0 10px #38bdf8,0 0 20px #0ea5e9;}
+
+.about-text{max-height:400px;overflow-y:auto;padding-right:10px;line-height:1.6;}
+.about-text::-webkit-scrollbar{width:6px;}
+.about-text::-webkit-scrollbar-thumb{background:#38bdf8;border-radius:3px;}
+.about-text::-webkit-scrollbar-track{background: rgba(255,255,255,0.1);}
+</style>
+</head>
+<body>
+
+<nav>
+<h2>Profil</h2>
+<div>
+  <a href="index.html">Home</a>
+  <a href="about.html">About Me</a>
+  <a href="dreams.html">Dreams</a>
+  <a href="country.html">Country</a>
+  <a href="song.html">Song</a>
+  <a href="moments.html">Moments</a>
+</div>
+</nav>
+
+<div class="hero">
+<canvas id="hero-bg" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;"></canvas>
+<img src="ledi.jpg.jpeg" alt="Putu Ledi Dyana">
+<div class="hero-text">
+  <span class="greet">Halo, Saya</span>
+  <span class="name">Putu Ledi Dyana</span>
+  <p class="status-age">Pelajar SMA • 17 Tahun</p>
+  <p class="intro">Kreatif, penuh semangat belajar, tertarik pada teknologi, kreativitas, dan pengembangan diri.</p>
+</div>
+</div>
+
+<section id="about">
+<h2>Tentang Saya</h2>
+<div class="about-text">
+<p>Saya adalah seorang pelajar yang memiliki semangat besar untuk terus belajar dan mengembangkan diri...</p>
+<p>Belajar bagi saya bukan hanya memahami pelajaran di sekolah, tetapi juga menemukan pengalaman baru...</p>
+<p>Saya juga mengembangkan kemampuan seperti berpikir kreatif, berbicara di depan umum, dan bekerja sama...</p>
+<p>Keseimbangan belajar, hobi, dan pengembangan diri sangat penting bagi saya...</p>
+<p>Perjalanan berkembang adalah proses yang tidak pernah berhenti...</p>
+</div>
+</section>
+
+<section id="skills">
+<h2>Skill & Kemampuan</h2>
+<div class="grid">
+<div class="skill-card">
+<h3>Communication</h3>
+<div class="skill-bar-container"><div class="skill-bar" data-percent="73" style="background:#0ea5e9">0%</div></div>
+<p class="skill-desc">Mampu menyampaikan ide dengan jelas.</p>
+</div>
+
+<div class="skill-card">
+<h3>Public Speaking</h3>
+<div class="skill-bar-container"><div class="skill-bar" data-percent="65" style="background:#facc15">0%</div></div>
+<p class="skill-desc">Berani berbicara di depan audiens.</p>
+</div>
+
+<div class="skill-card">
+<h3>Leadership</h3>
+<div class="skill-bar-container"><div class="skill-bar" data-percent="70" style="background:#10b981">0%</div></div>
+<p class="skill-desc">Mampu memimpin tim dengan baik.</p>
+</div>
+
+<div class="skill-card">
+<h3>Creative Thinking</h3>
+<div class="skill-bar-container"><div class="skill-bar" data-percent="68" style="background:#f472b6">0%</div></div>
+<p class="skill-desc">Mampu menghasilkan ide-ide baru dan solusi kreatif.</p>
+</div>
+</div>
+</section>
+
+<section id="experience">
+<h2>Pengalaman & Cerita</h2>
+<div class="grid">
+<div class="exp-card">
+<h3>Ketua Organisasi</h3>
+<p>Belajar memimpin & bekerja sama.</p>
+<p class="story">Cerita: Saya menjadi ketua organisasi SATGAS tahun 2025/2026 di sekolah saya, yang melatih kemampuan memimpin & tanggung jawab.</p>
+</div>
+<div class="exp-card">
+<h3>Kegiatan P5</h3>
+<p>Partisipasi aktif & meningkatkan kemampuan.</p>
+<p class="story">Cerita: Pada minggu pertama P5 saya sakit, tapi berhasil mengejar materi setelah satu minggu tetap belajar dari rumah.</p>
+</div>
+<div class="exp-card">
+<h3>Latihan Nari</h3>
+<p>Kelenturan tubuh & power gerakan.</p>
+<p class="story">Cerita: Latihan pawai Ogoh-Ogoh dengan pelatih baru dari Bali membuat kami latihan nonstop hingga tengah malam.</p>
+</div>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h2>Media Sosial</h2>
+<a href="https://www.instagram.com/ledi_dyana12"><i class="fa-brands fa-instagram instagram"></i> Instagram</a>
+<a href="https://youtube.com/@dyanique"><i class="fa-brands fa-youtube youtube"></i> YouTube</a>
+<a href="https://www.tiktok.com/@lediidyana"><i class="fa-brands fa-tiktok tiktok"></i> TikTok</a>
+</section>
+
+<footer>© 2026 Blog Putu Ledi Dyana</footer>
+
+<script>
+document.querySelectorAll('.skill-bar').forEach(bar=>{
+  const target = parseInt(bar.dataset.percent);
+  let width = 0;
+  const interval = setInterval(()=>{
+    if(width >= target){clearInterval(interval);}
+    bar.style.width = width + '%';
+    bar.textContent = width + '%';
+    width++;
+  },20);
+});
+
+const cards = document.querySelectorAll('.card, .skill-card, .exp-card');
+function reveal(){
+  const trigger = window.innerHeight/1.1;
+  cards.forEach((card,i)=>{
+    const top = card.getBoundingClientRect().top;
+    if(top<trigger){
+      setTimeout(()=>{card.style.opacity=1; card.style.transform='translateY(0)';}, i*150);
+    }
+  });
+}
+window.addEventListener('scroll',reveal);
+window.addEventListener('load',reveal);
+
+const canvas = document.getElementById('hero-bg');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = document.querySelector('.hero').offsetHeight;
+let stars = [];
+for(let i=0;i<80;i++){
+  stars.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, r:Math.random()*2+1});
+}
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s=>{
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle="rgba(255,255,255,0.8)";
+    ctx.fill();
+  });
+}
+function animateStars(){
+  stars.forEach(s=>{ s.y -=0.2; if(s.y<0)s.y=canvas.height; });
+  drawStars();
+  requestAnimationFrame(animateStars);
+}
+animateStars();
+window.addEventListener('resize', ()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = document.querySelector('.hero').offsetHeight;
+});
+</script>
+
+</body>
+</html>

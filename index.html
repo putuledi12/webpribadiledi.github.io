@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home - Magical</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+body {
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+nav {
+    width:100%;
+    background: rgba(52,152,219,0.9);
+    padding:15px 0;
+    position: sticky;
+    top:0;
+    z-index:1000;
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+nav a {
+    text-decoration:none;
+    color:#fff;
+    font-weight:600;
+    font-size:1.1rem;
+    padding:5px 12px;
+    border-radius:5px;
+    transition:all 0.4s ease;
+    position:relative;
+}
+nav a:hover {
+    color:#ffd700;
+    text-shadow:0 0 10px #ffd700,0 0 20px #ffffa0;
+    transform:scale(1.1);
+}
+
+.star, .shooting-star {
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+}
+
+header {text-align:center; padding:80px 20px 50px 20px; color:#fff; position: relative; z-index:10;}
+header h1 {font-size:3.5rem; display:inline-block;}
+header h1 span {opacity:0; display:inline-block; animation:wordAppear 1s forwards;}
+.typewriter {display:inline-block; border-right:2px solid #fff; white-space:nowrap; overflow:hidden; animation:typing 4s steps(50,end) infinite alternate; font-size:1.4rem; margin-top:10px;}
+
+main {max-width:1000px; margin:0 auto; padding:0 20px 50px 20px; display:flex; flex-direction:column; gap:50px; position: relative; z-index:5;}
+.home-card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    transition: transform 0.5s, box-shadow 0.5s;
+    opacity:0; transform:translateY(50px);
+    border:1px solid rgba(255,255,255,0.2);
+    position:relative;
+    overflow:hidden;
+}
+.home-card::after {
+    content:'';
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    pointer-events:none;
+}
+.home-card.visible {opacity:1; transform:translateY(0);}
+.home-card:hover {transform:translateY(-8px) scale(1.03); box-shadow:0 20px 35px rgba(255,255,255,0.3);}
+
+.home-card:hover::after {
+    background: radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 70%);
+    animation: sparkle 0.5s infinite;
+}
+
+@keyframes sparkle {0% {opacity:0.6; transform:scale(0.8);} 50% {opacity:1; transform:scale(1.2);} 100% {opacity:0.6; transform:scale(0.8);}}
+
+@keyframes wordAppear {0% {opacity:0; transform:translateY(20px);} 100% {opacity:1; transform:translateY(0);}}
+@keyframes typing {0% {width:0;} 100% {width:100%;}}
+@media(max-width:900px){header h1{font-size:2.8rem; display:block;} .typewriter{font-size:1.2rem;}}
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="dreams.html">Dreams</a>
+    <a href="country.html">Country</a>
+    <a href="song.html">Song</a>
+    <a href="moments.html">Moments</a>
+</nav>
+
+<header>
+<h1>
+    <span style="animation-delay:0s">Welcome</span> 
+    <span style="animation-delay:0.3s">to</span> 
+    <span style="animation-delay:0.6s">My</span> 
+    <span style="animation-delay:0.9s">Blog</span>
+</h1>
+<p class="typewriter">Tempat berbagi cerita, pengalaman, dan kenangan indah...</p>
+</header>
+
+<main>
+    <div class="home-card">
+        <h2>Selamat Datang!</h2>
+        <p>Ini adalah halaman utama dari blog pribadi saya. Jelajahi menu di atas untuk melihat About Me, Dreams, Country, Song, atau Moments.</p>
+    </div>
+
+    <div class="home-card">
+        <h2>Kenapa Blog Ini Dibuat</h2>
+        <p>Blog ini dibuat untuk menyimpan kenangan, cerita, dan inspirasi. Setiap halaman punya momen berbeda yang bisa kamu nikmati.</p>
+    </div>
+
+    <div class="home-card">
+        <h2>Mulai Jelajahi</h2>
+        <p>Klik menu di atas untuk melihat konten menarik dari setiap halaman dengan animasi dan efek estetik.</p>
+    </div>
+</main>
+
+<script>
+const numStars = 100;
+for(let i=0;i<numStars;i++){
+    const star=document.createElement('div');
+    star.classList.add('star');
+    star.style.top=Math.random()*100+'%';
+    star.style.left=Math.random()*100+'%';
+    star.style.width=star.style.height=Math.random()*2+1+'px';
+    star.style.animationDuration=(Math.random()*3 + 2)+'s';
+    document.body.appendChild(star);
+}
+
+setInterval(()=>{
+    const shoot=document.createElement('div');
+    shoot.classList.add('shooting-star');
+    shoot.style.top=Math.random()*50+'%';
+    shoot.style.left='-5%';
+    shoot.style.width='2px'; shoot.style.height='2px';
+    shoot.style.background='white';
+    document.body.appendChild(shoot);
+    shoot.animate([{transform:'translateX(0) translateY(0)'},
+                   {transform:'translateX(120vw) translateY(30vh)'}],{duration:2000, easing:'linear'});
+    setTimeout(()=>shoot.remove(),2000);
+},1500);
+
+const homeCards=document.querySelectorAll('.home-card');
+function checkHomeVisibility(){
+    const triggerBottom=window.innerHeight*0.85;
+    homeCards.forEach(card=>{
+        const cardTop=card.getBoundingClientRect().top;
+        if(cardTop<triggerBottom){card.classList.add('visible');}
+    });
+}
+window.addEventListener('scroll', checkHomeVisibility);
+window.addEventListener('load', checkHomeVisibility);
+</script>
+
+</body>
+</html>
